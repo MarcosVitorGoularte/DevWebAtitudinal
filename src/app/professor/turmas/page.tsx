@@ -1,7 +1,7 @@
 import TurmaCard from "./turmacard";
 import Image from "next/image";
 import Link from "next/link";
-import { turmas } from "@/data/turmas";
+import { turmas } from "@/testedeturmas/turmas";
 
 export default function TurmasPage() {
   return (

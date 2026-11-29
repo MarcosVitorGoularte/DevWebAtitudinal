@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { turmas } from "@/data/turmas";
+import { turmas } from "@/testedeturmas/turmas";
 import StatCard from "@/components/informacoesTurma/StatusCard";
 import BarraCriterios from "@/components/informacoesTurma/barraCriterios";
 import { Suspense } from "react";
