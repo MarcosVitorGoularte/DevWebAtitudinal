@@ -1,4 +1,4 @@
-export type Turno = "MATUTINO" | "VESPERTIONO" | "NOTURNO" | "INTEGRAL";
+export type Turno = "MATUTINO" | "VESPERTINO" | "NOTURNO" | "INTEGRAL";
 export type Nota = 0 | 1 | 2 | 3 | 4 | 5;
 export type Perfil = "ESTUDANTE" | "PROFESSOR" | "COORDENADOR" | "RESPONSAVEL";
 export type Situacao = "ATIVO" | "INATIVO" | "TRANSFERIDO";
@@ -18,6 +18,7 @@ export type UsuarioBase = {
   id: string;
   nome: string;
   usuario: string;
+  isAtivo: boolean;
 } & Auditavel;
 
 export type Estudante = UsuarioBase & {
@@ -33,9 +34,8 @@ export type Professor = UsuarioBase & {
   especialidade: string;
 };
 
-export type Coordenador = Professor & {
+export type Coordenador = UsuarioBase & {
   perfil: "COORDENADOR";
-  curso: string;
 };
 
 export type Responsavel = UsuarioBase & {
@@ -119,7 +119,7 @@ export type ActionResult<T> =
       ok: false;
       error: {
         code: string;
-        menssage: string;
+        message: string;
         fields?: Record<string, string[]>;
       };
     };
