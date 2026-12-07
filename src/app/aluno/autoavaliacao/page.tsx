@@ -1,6 +1,6 @@
 export default function AutoavaliacaoPage() {
   return (
-    <main className="min-h-screen bg-sky-100 p-4 text-blue-950">
+    <main className="min-h-screen p-4 text-blue-950">
       <section className="mx-auto w-full max-w-3xl rounded-xl bg-sky-50 p-8 shadow-md shadow-blue-900/10">
         <h1 className="text-2xl font-bold text-blue-950">Autoavaliação</h1>
         <p className="mt-2 text-sm text-blue-700">
