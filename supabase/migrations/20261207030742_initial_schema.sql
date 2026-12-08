@@ -53,7 +53,7 @@ create table public.turma (
   ano_letivo integer not null
     check (ano_letivo between 2000 and 2100),
   turno text not null
-    check (char_length(btrim(turno)) between 1 and 10),
+    check (turno in ('MATUTINO', 'VESPERTINO', 'NOTURNO', 'INTEGRAL')),
   criado_em timestamptz not null default now(),
   atualizado_em timestamptz not null default now(),
   arquivado_em timestamptz
