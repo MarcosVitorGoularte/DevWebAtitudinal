@@ -1,6 +1,42 @@
+import { createClient } from "@/lib/supabase/server";
+import type { Database } from "@/types/database.types";
 import type {
-  Estudante
+  Autoavaliacao,
+  Avaliacao,
+  Estudante,
+  Perfil,
+  Responsavel,
+  Situacao,
+  Turma,
+  Usuario,
 } from "@/types/domain";
+
+type StudentRow = Database["public"]["Tables"]["estudante"]["Row"];
+type UserRow = Database["public"]["Tables"]["usuario"]["Row"];
+
+export type StudentWithRelations = Estudante & {
+  student_responsible: Responsavel;
+
+  student_class: Turma;
+  student_autoavalicao: Autoavaliacao;
+  student_avaliacao: Avaliacao;
+};
+
+function toStudent(row: StudentRow, rowUser: UserRow): Estudante {
+  return {
+    responsavelId: row.id_responsavel,
+    turmaId: row.id_turma,
+    matricula: row.matricula,
+    perfil: row.perfil as "ESTUDANTE",
+    situacao: row.situacao as Situacao,
+    id: rowUser.id_usuario,
+    nome: rowUser.nome,
+    usuario: rowUser.usuario,
+    isAtivo: rowUser.ativo,
+    criadoEm: rowUser.criado_em,
+    atualizadoEm: rowUser.atualizado_em,
+  };
+}
 
 export const MOCK_ESTUDANTES: readonly Estudante[] = [
   {
@@ -199,4 +235,3 @@ export const MOCK_ESTUDANTES: readonly Estudante[] = [
     situacao: "INATIVO",
   },
 ];
-
