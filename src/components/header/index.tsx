@@ -3,8 +3,10 @@ import Link from "next/link";
 
 export function Header() {
   return (
-    <header className="flex flex-col items-start gap-3 border-b bg-sky-800 px-4 py-3 text-white sm:px-6 
-      md:flex-row md:items-center md:justify-between">
+    <header
+      className="flex flex-col items-start gap-3 border-b bg-sky-800 px-4 py-3 text-white sm:px-6 
+      md:flex-row md:items-center md:justify-between"
+    >
       <div className="flex w-full min-w-0 items-center gap-3 md:w-auto">
         <Image
           src="/logo.png"
@@ -22,7 +24,7 @@ export function Header() {
         <Link
           className="rounded-sm py-1 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2
           focus-visible:outline-white"
-          href="/"
+          href="/login"
         >
           Início
         </Link>

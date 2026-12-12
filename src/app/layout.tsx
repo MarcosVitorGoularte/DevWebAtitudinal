@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Header } from "../components/header";
 import { ThemeProvider } from "@/lib/theme/theme-provider";
@@ -19,37 +20,30 @@ export const metadata: Metadata = {
   description: "Sistema de avaliação de estudantes",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="pt-BR"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function() {
-              try {
-                var stored = localStorage.getItem('avaliacao-estudantes:theme');
-                var theme = stored || 'system';
-                var resolved = theme;
-                if (theme === 'system') {
-                  resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                }
-                document.documentElement.setAttribute('data-theme', resolved);
-              } catch (e) {}
-            })();`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col">
         <Header />
         <ThemeProvider>{children}</ThemeProvider>
+
+        <Script id="theme-initializer" strategy="beforeInteractive">
+          {`(function() {
+            try {
+              var stored = localStorage.getItem('avaliacao-estudantes:theme');
+              var theme = stored || 'system';
+              var resolved = theme;
+              if (theme === 'system') {
+                resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+              }
+              document.documentElement.setAttribute('data-theme', resolved);
+            } catch (e) {}
+          })();`}
+        </Script>
       </body>
     </html>
   );

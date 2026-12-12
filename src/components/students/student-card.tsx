@@ -1,4 +1,3 @@
-"use client";
 import type { Estudante } from "@/types/domain";
 
 const coresSituacao = {

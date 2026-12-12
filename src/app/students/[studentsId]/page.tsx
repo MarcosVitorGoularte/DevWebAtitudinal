@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getEstudante } from "@/lib/data";
+import { getStudent } from "@/lib/data";
 
 const formatadorData = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "short",
@@ -13,9 +13,7 @@ export default async function DetalhesEstudantePage({
   params: Promise<{ studentId: string }>;
 }) {
   const { studentId } = await params;
-  const [student] = await Promise.all([
-    getEstudante(studentId),
-  ]);
+  const [student] = await Promise.all([getStudent(studentId)]);
 
   if (!student) notFound();
 
@@ -56,15 +54,11 @@ export default async function DetalhesEstudantePage({
         </div>
         <div>
           <dt className="font-medium text-texto-suave">Criado em</dt>
-          <dd className="text-texto">
-            {formatadorData.format(new Date(student.criadoEm))}
-          </dd>
+          <dd className="text-texto">{formatadorData.format(new Date(student.criadoEm))}</dd>
         </div>
         <div>
           <dt className="font-medium text-texto-suave">Atualizado em</dt>
-          <dd className="text-texto">
-            {formatadorData.format(new Date(student.atualizadoEm))}
-          </dd>
+          <dd className="text-texto">{formatadorData.format(new Date(student.atualizadoEm))}</dd>
         </div>
       </dl>
     </article>

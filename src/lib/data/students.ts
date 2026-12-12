@@ -1,237 +1,52 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database.types";
-import type {
-  Autoavaliacao,
-  Avaliacao,
-  Estudante,
-  Perfil,
-  Responsavel,
-  Situacao,
-  Turma,
-  Usuario,
-} from "@/types/domain";
+import type { Estudante, Situacao } from "@/types/domain";
 
 type StudentRow = Database["public"]["Tables"]["estudante"]["Row"];
 type UserRow = Database["public"]["Tables"]["usuario"]["Row"];
 
-export type StudentWithRelations = Estudante & {
-  student_responsible: Responsavel;
-
-  student_class: Turma;
-  student_autoavalicao: Autoavaliacao;
-  student_avaliacao: Avaliacao;
+type StudentWithUser = StudentRow & {
+  usuario: UserRow | null;
 };
 
-function toStudent(row: StudentRow, rowUser: UserRow): Estudante {
+function toStudent(row: StudentWithUser): Estudante {
+  const user = row.usuario;
+  if (!user) {
+    throw new Error(`Estudante ${row.matricula} sem usuário associado.`);
+  }
   return {
-    responsavelId: row.id_responsavel,
-    turmaId: row.id_turma,
-    matricula: row.matricula,
+    id: user.id_usuario,
+    nome: user.nome,
+    usuario: user.usuario,
+    isAtivo: user.ativo,
+    criadoEm: user.criado_em,
+    atualizadoEm: user.atualizado_em,
     perfil: row.perfil as "ESTUDANTE",
+    matricula: row.matricula,
+    turmaId: row.id_turma,
+    responsavelId: row.id_responsavel,
     situacao: row.situacao as Situacao,
-    id: rowUser.id_usuario,
-    nome: rowUser.nome,
-    usuario: rowUser.usuario,
-    isAtivo: rowUser.ativo,
-    criadoEm: rowUser.criado_em,
-    atualizadoEm: rowUser.atualizado_em,
   };
 }
 
-export const MOCK_ESTUDANTES: readonly Estudante[] = [
-  {
-    id: "estudante-1",
-    perfil: "ESTUDANTE",
-    nome: "Lucas Pereira",
-    usuario: "lucas.pereira",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026001,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-1",
-    situacao: "ATIVO",
-  },
-  {
-    id: "estudante-2",
-    perfil: "ESTUDANTE",
-    nome: "Beatriz Santos",
-    usuario: "beatriz.santos",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026002,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-2",
-    situacao: "ATIVO",
-  },
-  {
-    id: "estudante-3",
-    perfil: "ESTUDANTE",
-    nome: "Rafael Pereira",
-    usuario: "rafael.pereira",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026003,
-    turmaId: "turma-2",
-    responsavelId: "responsavel-1",
-    situacao: "INATIVO",
-  },
-  {
-    id: "estudante-4",
-    perfil: "ESTUDANTE",
-    nome: "Gabriela Oliveira",
-    usuario: "gabriela.oliveira",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026004,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-3",
-    situacao: "TRANSFERIDO",
-  },
-  {
-    id: "estudante-5",
-    perfil: "ESTUDANTE",
-    nome: "Mateus Costa",
-    usuario: "mateus.costa",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026005,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-4",
-    situacao: "ATIVO",
-  },
-  {
-    id: "estudante-6",
-    perfil: "ESTUDANTE",
-    nome: "Isabela Rodrigues",
-    usuario: "isabela.rodrigues",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026006,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-5",
-    situacao: "INATIVO",
-  },
-  {
-    id: "estudante-7",
-    perfil: "ESTUDANTE",
-    nome: "Pedro Almeida",
-    usuario: "pedro.almeida",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026007,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-6",
-    situacao: "TRANSFERIDO",
-  },
-  {
-    id: "estudante-8",
-    perfil: "ESTUDANTE",
-    nome: "Júlia Ferreira",
-    usuario: "julia.ferreira",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026008,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-7",
-    situacao: "TRANSFERIDO",
-  },
-  {
-    id: "estudante-9",
-    perfil: "ESTUDANTE",
-    nome: "Davi Martins",
-    usuario: "davi.martins",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026009,
-    turmaId: "turma-1",
-    responsavelId: "responsavel-8",
-    situacao: "TRANSFERIDO",
-  },
-  {
-    id: "estudante-10",
-    perfil: "ESTUDANTE",
-    nome: "Laura Oliveira",
-    usuario: "laura.oliveira",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026010,
-    turmaId: "turma-2",
-    responsavelId: "responsavel-3",
-    situacao: "ATIVO",
-  },
-  {
-    id: "estudante-11",
-    perfil: "ESTUDANTE",
-    nome: "Gustavo Costa",
-    usuario: "gustavo.costa",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026011,
-    turmaId: "turma-2",
-    responsavelId: "responsavel-4",
-    situacao: "TRANSFERIDO",
-  },
-  {
-    id: "estudante-12",
-    perfil: "ESTUDANTE",
-    nome: "Sofia Carvalho",
-    usuario: "sofia.carvalho",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026012,
-    turmaId: "turma-2",
-    responsavelId: "responsavel-9",
-    situacao: "ATIVO",
-  },
-  {
-    id: "estudante-13",
-    perfil: "ESTUDANTE",
-    nome: "Enzo Lima",
-    usuario: "enzo.lima",
-    isAtivo: true,
-    criadoEm: "2026-02-03T09:00:00Z",
-    atualizadoEm: "2026-02-03T09:00:00Z",
-    matricula: 2026013,
-    turmaId: "turma-2",
-    responsavelId: "responsavel-10",
-    situacao: "INATIVO",
-  },
-  {
-    id: "estudante-14",
-    perfil: "ESTUDANTE",
-    nome: "Manuela Barbosa",
-    usuario: "manuela.barbosa",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-01-15T10:00:00Z",
-    matricula: 2026014,
-    turmaId: "turma-2",
-    responsavelId: "responsavel-11",
-    situacao: "INATIVO",
-  },
-  {
-    id: "estudante-15",
-    perfil: "ESTUDANTE",
-    nome: "Thiago Nascimento",
-    usuario: "thiago.nascimento",
-    isAtivo: true,
-    criadoEm: "2026-01-15T10:00:00Z",
-    atualizadoEm: "2026-03-20T10:00:00Z",
-    matricula: 2026015,
-    turmaId: "turma-2",
-    responsavelId: "responsavel-12",
-    situacao: "INATIVO",
-  },
-];
+export async function listStudents(): Promise<Estudante[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("estudante")
+    .select("*, usuario(*)")
+    .order("matricula", { ascending: true });
+  if (error) throw new Error(`Erro ao listar estudantes: ${error.message}`);
+  return data.map(toStudent);
+}
+
+export async function getStudent(id: string): Promise<Estudante | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("estudante")
+    .select("*, usuario(*)")
+    .eq("id_usuario", id)
+    .maybeSingle();
+  if (error) throw new Error(`Erro ao buscar estudante: ${error.message}`);
+  if (!data) return null;
+  return toStudent(data);
+}
