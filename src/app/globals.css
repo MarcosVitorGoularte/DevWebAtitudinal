@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @theme inline {
   --color-fundo: var(--fundo);
   --color-superficie: var(--superficie);
@@ -7,26 +8,38 @@
   --color-texto-suave: var(--texto-suave);
   --color-primario: var(--primario);
   --color-primario-hover: var(--primario-hover);
+  --color-erro: var(--erro);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --spacing-secao: 2rem;
   --radius-padrao: 0.5rem;
 }
+
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --fundo: #f8fafc;
   --superficie: #ffffff;
-  --borda: #e2e8f0;
+  --borda: #cbd5e1;
   --texto: #0f172a;
-  --texto-suave: #64748b;
-  --primario: #2563eb;
-  --primario-hover: #1d4ed8;
+  --texto-suave: #475569;
+  --primario: #1d4ed8;
+  --primario-hover: #1e40af;
+  --erro: #b91c1c;
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --fundo: #0f172a;
   --superficie: #1e293b;
-  --borda: #334155;
+  --borda: #475569;
   --texto: #f1f5f9;
-  --texto-suave: #94a3b8;
+  --texto-suave: #cbd5e1;
   --primario: #3b82f6;
-  --primario-hover: #60a5fa;
+  --primario-hover: #2563eb;
+  --erro: #f87171;
 }
+
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

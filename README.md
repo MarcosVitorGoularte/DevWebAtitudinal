@@ -1,71 +1,234 @@
 # DevWebAtitudinal
 
-Sistema web de avaliação atitudinal escolar, feito com Next.js, TypeScript e Tailwind CSS.
+Sistema web para apoiar o acompanhamento atitudinal de estudantes, com telas para estudantes, professores e coordenação. O projeto combina interfaces de demonstração com uma área de consulta de estudantes integrada ao Supabase.
 
-## Wireframes e mapa de navegação
+**Escopo atual:** consultas de estudantes em modo somente leitura; as demais telas e formulários são protótipos e ainda não persistem avaliações no banco.
 
-<p align="center">
-  <a href="./wireframe%26mapadenavegacao/mapa-de-navegacao.png">
-    <img src="./wireframe%26mapadenavegacao/mapa-de-navegacao.png" alt="Mapa de navegação" width="100%">
-  </a>
-</p>
+**Aplicação publicada:** [https://devwebatitudinal.vercel.app/](https://devwebatitudinal.vercel.app/)
 
-<table>
-  <tr>
-    <th>Desktop</th>
-    <th>Celular</th>
-  </tr>
-  <tr>
-    <td width="70%">
-      <a href="./wireframe%26mapadenavegacao/wireframes-desktop.png">
-        <img src="./wireframe%26mapadenavegacao/wireframes-desktop.png" alt="Wireframes desktop" width="100%">
-      </a>
-    </td>
-    <td width="30%">
-      <a href="./wireframe%26mapadenavegacao/wireframecelular.png">
-        <img src="./wireframe%26mapadenavegacao/wireframecelular.png" alt="Wireframe celular" width="100%">
-      </a>
-    </td>
-  </tr>
-</table>
+**Repositório:** [MarcosVitorGoularte/DevWebAtitudinal](https://github.com/MarcosVitorGoularte/DevWebAtitudinal)
+
+## Stack
+
+- **Node.js 24 LTS** e npm
+- **Next.js 16.5.1** e **React 19.3**
+- **TypeScript 5.9.3** — versão atualmente instalada e declarada no projeto (`^5`)
+- **Tailwind CSS 4.3**
+- **Supabase** — PostgreSQL, Supabase CLI e `@supabase/ssr`
+- **Vercel** — hospedagem e deploy contínuo
+
+> A especificação do marco menciona TypeScript 7, mas o projeto ainda usa TypeScript 5.9.3. Atualize a dependência antes de apresentar o stack como TypeScript 7.
 
 ## Requisitos
 
-- **Node.js** `26.13.0 LTS`: [nodejs.org](https://nodejs.org/)
-- **Git**: [git-scm.com](https://git-scm.com/downloads)
-- **VS Code** (recomendado) com as extensões:
-  - ESLint (`dbaeumer.vscode-eslint`)
-  - Prettier (`esbenp.prettier-vscode`)
-  - Tailwind CSS IntelliSense (`bradlc.vscode-tailwindcss`)
+- Node.js 24 e npm
+- Docker em execução, para iniciar o Supabase local
+- Conta no [Supabase](https://supabase.com) para o banco remoto
+- Conta na [Vercel](https://vercel.com) para o deploy
+- Git
 
-> Ao abrir o projeto, o VS Code sugere essas extensões automaticamente.
+## Executar localmente
 
-## Como rodar
+Na primeira execução, clone o repositório, instale as dependências e crie o arquivo de ambiente:
 
-```powershell
+```bash
 git clone https://github.com/MarcosVitorGoularte/DevWebAtitudinal.git
 cd DevWebAtitudinal
-npm ci
+npm install
+cp .env.example .env.local
+```
+
+Inicie o Supabase local:
+
+```bash
+npx supabase start
+```
+
+Copie a **API URL** e a chave pública (`publishable` ou `anon`) exibidas pelo comando para `.env.local`:
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua-chave-publica-local
+```
+
+O exemplo acima mostra o formato; use os valores exibidos pelo seu Supabase local. Em seguida, aplique as migrações, carregue o seed e inicie a aplicação:
+
+```bash
+npx supabase db reset
 npm run dev
 ```
 
-O `npm ci` instala as versões exatas do `package-lock.json`. Use ele, e não o `npm install`.
+Abra [http://localhost:3000](http://localhost:3000). A raiz redireciona para `/lab/students`. O Supabase Studio local fica em [http://127.0.0.1:54323](http://127.0.0.1:54323).
 
-Depois, abra **http://localhost:3000** no navegador.
+O comando `db reset` recria o banco local, aplica as migrações e executa `supabase/seeds/demo.sql`, conforme `supabase/config.jsonc`. **Ele apaga os dados que já existirem no banco local.**
 
-Para parar o servidor, pressione `Ctrl + C` no terminal.
+### Comandos úteis
 
-## Páginas
+```bash
+npm run lint       # verifica o código com ESLint
+npm run build      # gera o build de produção
+npm run start      # inicia o build de produção
+npm run types      # regenera src/types/database.types.ts; requer Supabase local ativo
+```
 
-Por enquanto as páginas não estão ligadas entre si. Para ver cada uma, digite o endereço direto no navegador:
+> Execute `npm run types` somente com o Supabase local ativo. O script redireciona a saída para o arquivo de tipos; se a geração falhar, confira esse arquivo antes de continuar.
 
-| Página                                          | Endereço                                   |
-| ----------------------------------------------- | ------------------------------------------ |
-| Login                                           | http://localhost:3000/                     |
-| Professor · Minhas turmas                       | http://localhost:3000/professor/turmas     |
-| Professor · Turma (troque o número: 1, 2 ou 3)  | http://localhost:3000/professor/turmas/1   |
-| Professor · Estudantes                          | http://localhost:3000/professor/estudantes |
-| Professor · Registro do estudante               | http://localhost:3000/professor/registro   |
-| Administração (abas por turma, período e geral) | http://localhost:3000/administracao        |
-| Aluno · Início                                  | http://localhost:3000/aluno                |
-| Aluno · Autoavaliação                           | http://localhost:3000/aluno/autoavaliacao  |
+## Telas disponíveis
+
+| Rota                                            | Conteúdo                                               |
+| ----------------------------------------------- | ------------------------------------------------------ |
+| `/`                                             | Redireciona para `/lab/students`                       |
+| `/lab/students`                                 | Lista estudantes consultados no Supabase               |
+| `/students`                                     | Outra tela de listagem                                 |
+| `/students/[studentsId]`                        | Detalhes de um estudante                               |
+| `/login`                                        | Tela de entrada/protótipo                              |
+| `/aluno` e `/aluno/autoavaliacao`               | Telas de estudante; dados e formulários demonstrativos |
+| `/professor/estudantes` e `/professor/registro` | Telas de consulta e registro demonstrativas            |
+| `/professor/turmas` e `/professor/turmas/[id]`  | Lista de turmas e detalhes demonstrativos              |
+| `/administracao`                                | Painel demonstrativo com gráficos e abas               |
+
+As telas fora da consulta de estudantes ainda não gravam avaliações no banco.
+
+## Banco de dados
+
+O schema é versionado em `supabase/migrations/20261207030742_initial_schema.sql`. O seed de demonstração está em `supabase/seeds/demo.sql` e contém usuários, turmas, estudantes, critérios e avaliações fictícios.
+
+### Decisões de modelagem
+
+- **`usuario` como entidade central:** guarda identidade, nome, nome de usuário, senha armazenada como hash, estado ativo, datas e perfil. As tabelas `estudante`, `responsavel`, `professor` e `coordenador` guardam os dados específicos de cada perfil e se relacionam com `usuario`.
+- **`estudante.matricula` é `UNIQUE`:** impede que dois estudantes tenham a mesma matrícula. `usuario.usuario` também é único para evitar nomes de usuário duplicados.
+- **`CHECK` nos domínios:** `situacao` aceita somente `ATIVO`, `INATIVO` ou `TRANSFERIDO`; `perfil` e `turno` têm conjuntos permitidos; notas ficam entre 0 e 5. Esses limites protegem o banco contra valores inválidos mesmo quando a aplicação muda.
+- **Relacionamentos:** estudante referencia turma e responsável; avaliações relacionam estudante, etapa, professor e turma. As tabelas de associação usam chaves primárias compostas para impedir associações duplicadas.
+- **Avaliação única por etapa:** `autoavaliacao` tem `UNIQUE (id_etapa, id_estudante)`, limitando a uma autoavaliação por estudante em cada etapa.
+- **Índices:** aceleram consultas pelas chaves usadas para buscar estudantes por turma/responsável, avaliações por estudante/etapa e critérios relacionados.
+- **RLS:** a migração habilita Row Level Security nas tabelas, mas não define policies. A leitura remota usando a chave pública depende de policies configuradas no Supabase; o estado dessas policies deve ser conferido no projeto remoto. Não exponha uma chave `service_role` no navegador nem em variáveis `NEXT_PUBLIC_*`.
+- **Somente leitura na aplicação:** a camada `src/lib/data/students.ts` implementa consultas de listagem e detalhe; não implementa operações de escrita.
+
+### Supabase remoto
+
+Para aplicar as migrações ao projeto remoto:
+
+```bash
+npx supabase login
+npx supabase link --project-ref SEU_PROJECT_REF
+npx supabase db push
+```
+
+`db push` aplica as migrações, mas não carrega automaticamente o seed. Os dados em `demo.sql` são fictícios; revise-os antes de executá-los em qualquer banco compartilhado ou de produção.
+
+## Deploy na Vercel
+
+1. Abra a Vercel, escolha **Add New → Project** e importe `MarcosVitorGoularte/DevWebAtitudinal` do GitHub.
+2. Em **Environment Variables**, configure as variáveis abaixo para Production, Preview e Development.
+3. Clique em **Deploy**. A Vercel detecta o Next.js; novos pushes na branch de produção iniciam novos deploys.
+
+Configure estas variáveis em **Project Settings → Environment Variables** para os ambientes necessários:
+
+| Variável                               | Valor                                              |
+| -------------------------------------- | -------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | URL do projeto Supabase remoto                     |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Chave pública `publishable` (ou `anon`) do projeto |
+
+Obtenha os valores em **Supabase → Project Settings → API**. Após alterar variáveis, faça um novo deploy. Nunca coloque a chave `service_role` em variáveis `NEXT_PUBLIC_*` nem a envie ao Git.
+
+**URL pública:** [https://devwebatitudinal.vercel.app/](https://devwebatitudinal.vercel.app/)
+
+## Estrutura relevante
+
+```text
+.
+├── .env.example                              # Modelo das variáveis de ambiente
+├── README.md                                 # Documentação do projeto
+├── package.json                              # Scripts e dependências
+├── package-lock.json                         # Versões resolvidas das dependências
+├── next.config.ts                            # Configuração do Next.js
+├── public/
+│   ├── calendar.svg                          # Ícone de calendário
+│   ├── chart-pie.svg                         # Ícone de gráfico
+│   ├── chevron-right.svg                     # Ícone de navegação
+│   ├── file-clock.svg                        # Ícone de histórico
+│   ├── file.svg                              # Ícone de arquivo
+│   ├── globe.svg                             # Ícone de idioma
+│   ├── lock.svg                              # Ícone de bloqueio
+│   ├── log-out.svg                           # Ícone de saída
+│   ├── logo.png                              # Logo usada no Header
+│   ├── next.svg                              # Marca Next.js
+│   ├── person.svg                            # Ícone de pessoa
+│   ├── user-round.svg                        # Ícone de usuário
+│   ├── users.svg                             # Ícone de grupo
+│   ├── vercel.svg                            # Marca Vercel
+│   └── window.svg                            # Ícone de janela
+├── supabase/
+│   ├── config.jsonc                          # Configuração local, portas e seed
+│   ├── migrations/20261207030742_initial_schema.sql # Schema, constraints, índices e RLS
+│   └── seeds/demo.sql                        # Dados fictícios para desenvolvimento
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx                        # Layout raiz, fontes, Header e tema
+│   │   ├── globals.css                       # Tokens de design e temas claro/escuro
+│   │   ├── page.tsx                          # Redirecionamento da raiz
+│   │   ├── not-found.tsx                     # Página 404
+│   │   ├── administracao/page.tsx            # Painel administrativo demonstrativo
+│   │   ├── aluno/page.tsx                    # Início do estudante
+│   │   ├── aluno/autoavaliacao/page.tsx      # Formulário demonstrativo
+│   │   ├── lab/students/page.tsx             # Listagem integrada ao Supabase
+│   │   ├── login/page.tsx                    # Entrada/protótipo
+│   │   ├── professor/estudantes/page.tsx     # Tela de estudantes do professor
+│   │   ├── professor/registro/page.tsx       # Registro demonstrativo
+│   │   ├── professor/turmas/page.tsx         # Lista de turmas
+│   │   ├── professor/turmas/turmacard.tsx    # Cartão de turma
+│   │   ├── professor/turmas/[id]/page.tsx    # Detalhes demonstrativos de turma
+│   │   ├── students/layout.tsx               # Layout da área de estudantes
+│   │   ├── students/page.tsx                 # Listagem de estudantes
+│   │   ├── students/loading.tsx              # Estado de carregamento
+│   │   ├── students/error.tsx                # Estado de erro
+│   │   ├── students/[studentsId]/layout.tsx  # Layout do detalhe
+│   │   └── students/[studentsId]/page.tsx    # Detalhes de estudante
+│   ├── components/
+│   │   ├── graficosAdministracao/GraficoGeral.tsx   # Gráfico geral
+│   │   ├── graficosAdministracao/GraficoPeriodo.tsx # Gráfico por período
+│   │   ├── graficosAdministracao/GraficoRadar.tsx   # Gráfico radar
+│   │   ├── graficosAdministracao/GraficoTurma.tsx   # Gráficos por turma
+│   │   ├── header/index.tsx                  # Cabeçalho e navegação global
+│   │   ├── informacoesTurma/StatusCard.tsx    # Cartão de status
+│   │   ├── informacoesTurma/barraCriterios.tsx # Barra de critérios
+│   │   ├── students/student-card.tsx         # Cartão de estudante
+│   │   ├── theme/theme-toogle.tsx            # Alternância de tema
+│   │   ├── ui/button.tsx                     # Botão com variantes CVA
+│   │   └── ui/text-field.tsx                 # Campo de texto com variantes CVA
+│   ├── lib/
+│   │   ├── data/index.ts                     # Exporta as funções de consulta
+│   │   ├── data/students.ts                  # Consultas de estudante ao Supabase
+│   │   ├── supabase/client.ts                # Cliente Supabase para navegador
+│   │   ├── supabase/server.ts                # Cliente Supabase para servidor
+│   │   ├── theme/theme-provider.tsx          # Estado e persistência do tema
+│   │   └── utils/cn.ts                       # Composição de classes CSS
+│   ├── testedeturmas/turmas.ts               # Dados de teste de turmas
+│   └── types/
+│       ├── database.types.ts                 # Tipos do schema do banco
+│       └── domain.ts                         # Tipos do domínio da aplicação
+└── wireframe&mapadenavegacao/
+    ├── mapa-de-navegacao.png                 # Mapa de navegação
+    ├── wireframes-desktop.png                # Wireframes desktop
+    └── wireframecelular.png                  # Wireframe para celular
+```
+
+## Diagramas e wireframes
+
+O repositório contém o [mapa de navegação](./wireframe%26mapadenavegacao/mapa-de-navegacao.png), os [wireframes desktop](./wireframe%26mapadenavegacao/wireframes-desktop.png) e o [wireframe celular](./wireframe%26mapadenavegacao/wireframecelular.png). Os diagramas UML e ER em PNG solicitados para este marco ainda precisam ser adicionados ao repositório, por exemplo, em `public/`.
+
+## Decisões de interface
+
+- **Tokens:** cores, tipografia, espaçamento e raio de borda são definidos em `src/app/globals.css` e expostos ao Tailwind por `@theme inline`.
+- **Composição de classes:** `src/lib/utils/cn.ts` combina classes e resolve conflitos do Tailwind.
+- **Componentes:** Button e TextField usam variantes tipadas via CVA.
+- **Tema:** o tema claro/escuro é aplicado por `data-theme`, persistido no navegador e inicializado antes da pintura para reduzir FOUC.
+- **Responsividade e acessibilidade:** as páginas usam breakpoints do Tailwind; controles devem manter rótulos, foco visível e contraste adequado.
+
+## Limitações conhecidas
+
+- Os dados do seed são fictícios.
+- A aplicação ainda não possui autenticação funcional.
+- As telas e formulários de aluno, professor e administração são demonstrativos; a integração com o banco é somente de leitura para estudantes.
+- A migração habilita RLS, mas não inclui policies. Configure e valide policies no Supabase antes de permitir acesso remoto com a chave pública.
+- Os diagramas UML e ER em PNG ainda não estão no repositório.

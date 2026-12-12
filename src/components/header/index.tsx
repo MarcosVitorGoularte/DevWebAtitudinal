@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme/theme-toogle";
 
 export function Header() {
   return (
@@ -46,6 +47,7 @@ export function Header() {
         >
           Contato
         </Link>
+        <ThemeToggle />
       </nav>
     </header>
   );
