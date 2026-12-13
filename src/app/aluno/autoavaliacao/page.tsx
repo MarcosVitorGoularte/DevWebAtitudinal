@@ -1,9 +1,11 @@
+import { Button } from "@/components/ui/button";
+
 export default function AutoavaliacaoPage() {
   return (
-    <main className="min-h-screen p-4 text-blue-950">
-      <section className="mx-auto w-full max-w-3xl rounded-xl bg-sky-50 p-8 shadow-md shadow-blue-900/10">
-        <h1 className="text-2xl font-bold text-blue-950">Autoavaliação</h1>
-        <p className="mt-2 text-sm text-blue-700">
+    <main className="min-h-screen bg-fundo p-4 text-texto">
+      <section className="mx-auto w-full max-w-3xl rounded-xl border border-borda bg-superficie p-8 shadow-md">
+        <h1 className="text-2xl font-bold text-texto">Autoavaliação</h1>
+        <p className="mt-2 text-sm text-texto-suave">
           Reflita sobre seu desenvolvimento neste período.
         </p>
 
@@ -11,7 +13,7 @@ export default function AutoavaliacaoPage() {
           <div>
             <label
               htmlFor="materia"
-              className="block text-xs font-semibold uppercase tracking-wider text-blue-900"
+              className="block text-xs font-semibold uppercase tracking-wider text-texto-suave"
             >
               Matéria
             </label>
@@ -20,7 +22,7 @@ export default function AutoavaliacaoPage() {
               name="materia"
               required
               defaultValue=""
-              className="mt-1 w-full rounded-md border border-sky-300 bg-white p-2 text-sm text-blue-950 focus:border-blue-700 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-borda bg-superficie p-2 text-sm text-texto focus-visible:border-primario focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primario"
             >
               <option value="" disabled>
                 Selecione a matéria...
@@ -34,7 +36,7 @@ export default function AutoavaliacaoPage() {
           <div>
             <label
               htmlFor="data"
-              className="block text-xs font-semibold uppercase tracking-wider text-blue-900"
+              className="block text-xs font-semibold uppercase tracking-wider text-texto-suave"
             >
               Data da avaliação
             </label>
@@ -43,12 +45,12 @@ export default function AutoavaliacaoPage() {
               name="data"
               type="date"
               required
-              className="mt-1 w-full rounded-md border border-sky-300 bg-white p-2 text-sm text-blue-950 focus:border-blue-700 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-borda bg-superficie p-2 text-sm text-texto focus-visible:border-primario focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primario"
             />
           </div>
 
-          <div className="rounded-lg border border-sky-200 bg-white p-4">
-            <h2 className="text-sm font-bold text-blue-950">Avalie cada critério de 0% a 100%</h2>
+          <div className="rounded-lg border border-borda bg-fundo p-4">
+            <h2 className="text-sm font-bold text-texto">Avalie cada critério de 0% a 100%</h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
                 ["presenca", "Presença"],
@@ -57,7 +59,7 @@ export default function AutoavaliacaoPage() {
                 ["comportamento", "Comportamento"],
               ].map(([name, label]) => (
                 <div key={name}>
-                  <label htmlFor={name} className="block text-sm font-medium text-blue-900">
+                  <label htmlFor={name} className="block text-sm font-medium text-texto">
                     {label}
                   </label>
                   <div className="relative mt-1">
@@ -69,9 +71,9 @@ export default function AutoavaliacaoPage() {
                       max="100"
                       defaultValue="0"
                       required
-                      className="w-full rounded-md border border-sky-300 bg-white p-2 pr-9 text-sm text-blue-950 focus:border-blue-700 focus:outline-none"
+                      className="w-full rounded-md border border-borda bg-superficie p-2 pr-9 text-sm text-texto focus-visible:border-primario focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primario"
                     />
-                    <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-700">
+                    <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-texto-suave">
                       %
                     </span>
                   </div>
@@ -80,15 +82,15 @@ export default function AutoavaliacaoPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-lg bg-sky-100 p-3 text-sm font-bold text-blue-950">
+          <div className="flex items-center justify-between rounded-lg bg-destaque p-3 text-sm font-bold text-texto">
             <span>Média geral</span>
-            <span className="text-blue-700">Será calculada após a avaliação</span>
+            <span>Será calculada após a avaliação</span>
           </div>
 
           <div>
             <label
               htmlFor="observacoes"
-              className="block text-xs font-semibold uppercase tracking-wider text-blue-900"
+              className="block text-xs font-semibold uppercase tracking-wider text-texto-suave"
             >
               Comentário (opcional)
             </label>
@@ -97,16 +99,11 @@ export default function AutoavaliacaoPage() {
               name="observacoes"
               rows={3}
               placeholder="Escreva uma reflexão sobre seu período..."
-              className="mt-1 w-full rounded-md border border-sky-300 bg-white p-2 text-sm text-blue-950 focus:border-blue-700 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-borda bg-superficie p-2 text-sm text-texto focus-visible:border-primario focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primario"
             />
           </div>
 
-          <button
-            type="button"
-            className="rounded-md bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-300"
-          >
-            Salvar autoavaliação
-          </button>
+          <Button type="button">Salvar autoavaliação</Button>
         </form>
       </section>
     </main>

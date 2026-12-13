@@ -19,15 +19,15 @@ function getStatus(nota: number): Status {
 
 const estilos: Record<Status, { estilizacao: string; legenda: string }> = {
   bom: {
-    estilizacao: "bg-sky-600 text-white border-sky-600",
+    estilizacao: "bg-primario text-sobre-primario border-primario",
     legenda: "Adequado (3 ou mais)",
   },
   atencao: {
-    estilizacao: "bg-sky-100 text-sky-900 border-sky-300",
+    estilizacao: "bg-destaque text-texto border-borda",
     legenda: "Atenção (2 a 2,9)",
   },
   critico: {
-    estilizacao: "bg-amber-100 text-amber-800 border-amber-400",
+    estilizacao: "bg-aviso-fundo text-aviso border-aviso",
     legenda: "Crítico (abaixo de 2)",
   },
 };
@@ -89,9 +89,9 @@ function BarraNota({ valor }: { valor: number }) {
   const porcentagem = Math.min(Math.max(valor / NOTA_MAXIMA, 0), 1) * 100;
 
   return (
-    <div className="flex-1 h-4 rounded-full bg-sky-100 overflow-hidden">
+    <div className="flex-1 h-4 rounded-full bg-destaque overflow-hidden">
       <div
-        className="h-full rounded-full bg-blue-700 transition-all"
+        className="h-full rounded-full bg-primario transition-all"
         style={{ width: `${porcentagem}%` }}
       />
     </div>
@@ -100,29 +100,29 @@ function BarraNota({ valor }: { valor: number }) {
 
 export function GraficoTurma() {
   return (
-    <section className="bg-white p-5 rounded-b-2xl rounded-tr-2xl">
+    <section className="bg-superficie p-5 rounded-b-2xl rounded-tr-2xl">
       <section className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5">
-        <div className="flex justify-center items-center text-center text-xl bg-slate-800 rounded-xl border-sky-300 border-2 p-5 text-white">
+        <div className="flex justify-center items-center text-center text-xl bg-painel rounded-xl border-primario border-2 p-5 text-sobre-painel">
           <span>
             Alertas Ativos no Período Escolar
             <br />
             <span className="text-3xl">45</span>
           </span>
         </div>
-        <div className="flex justify-center items-center text-center text-xl bg-slate-800 rounded-xl border-sky-300 border-2 p-5 text-white">
+        <div className="flex justify-center items-center text-center text-xl bg-painel rounded-xl border-primario border-2 p-5 text-sobre-painel">
           <span>
             Registros no Período <br />
             <span className="text-3xl">10</span>
           </span>
         </div>
-        <div className="flex justify-center items-center text-center text-xl bg-slate-800 rounded-xl border-sky-300 border-2 p-5 text-yellow-300">
+        <div className="flex justify-center items-center text-center text-xl bg-painel rounded-xl border-primario border-2 p-5 text-painel-aviso">
           <span>
             Alunos em Atenção
             <br />
             <span className="text-3xl">22</span>
           </span>
         </div>
-        <div className="flex justify-center items-center text-center text-xl bg-slate-800 rounded-xl border-sky-300 border-2 p-5 text-red-600">
+        <div className="flex justify-center items-center text-center text-xl bg-painel rounded-xl border-primario border-2 p-5 text-painel-erro">
           <span>
             Alunos em Estado Crítico
             <br />
@@ -131,9 +131,9 @@ export function GraficoTurma() {
         </div>
       </section>
       <section className="my-10">
-        <div className="rounded-xl border border-sky-200 bg-sky-50 p-4 shadow-sky-300 shadow-md">
-          <h2 className="mb-1 text-lg font-semibold text-sky-900">Atitudinal por período</h2>
-          <p className="mb-4 text-sm text-slate-600">
+        <div className="rounded-xl border border-borda bg-fundo p-4 shadow-md">
+          <h2 className="mb-1 text-lg font-semibold text-texto">Atitudinal por período</h2>
+          <p className="mb-4 text-sm text-texto-suave">
             Média de todos os estudantes em cada atitude
           </p>
 
@@ -143,7 +143,7 @@ export function GraficoTurma() {
                 <tr>
                   <th />
                   {atitudes.map((i) => (
-                    <th key={i} className="text-sm font-semibold text-sky-900">
+                    <th key={i} className="text-sm font-semibold text-texto">
                       {i}
                     </th>
                   ))}
@@ -153,7 +153,10 @@ export function GraficoTurma() {
               <tbody>
                 {dados.map((linha) => (
                   <tr key={linha.turma}>
-                    <th scope="row" className=" pr-2 text-left text-sm font-medium text-slate-700">
+                    <th
+                      scope="row"
+                      className=" pr-2 text-left text-sm font-medium text-texto-suave"
+                    >
                       {linha.turma}
                     </th>
 
@@ -176,7 +179,7 @@ export function GraficoTurma() {
             </table>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-600 ">
+          <div className="mt-4 flex flex-wrap gap-4 text-sm text-texto-suave ">
             {Object.values(estilos).map((quadradinhos) => (
               <span key={quadradinhos.legenda} className="flex items-center gap-2">
                 <span
@@ -190,12 +193,12 @@ export function GraficoTurma() {
       </section>
 
       <section>
-        <span className="font-bold text-4xl text-sky-950">Estudantes</span>
+        <span className="font-bold text-4xl text-texto">Estudantes</span>
         <div className="grid grid-cols-[repeat(auto-fit,250px)] gap-2 justify-evenly mt-5">
           {estudantes.map((estudante) => (
             <div
               key={estudante.id}
-              className="flex flex-col bg-sky-50 text-sky-900 py-4 px-3 rounded-xl shadow-sky-300 shadow-md hover:scale-105 transition-all hover:ring-2 "
+              className="flex flex-col bg-fundo text-texto py-4 px-3 rounded-xl border border-borda shadow-md hover:scale-105 transition-all hover:ring-2 hover:ring-primario"
             >
               <div className="flex justify-between items-center gap-2 font-semibold">
                 <span className="text-lg">{estudante.nome}</span>

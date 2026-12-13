@@ -8,6 +8,15 @@ Sistema web para apoiar o acompanhamento atitudinal de estudantes, com telas par
 
 **Repositório:** [MarcosVitorGoularte/DevWebAtitudinal](https://github.com/MarcosVitorGoularte/DevWebAtitudinal)
 
+> **Aviso:** dados fictícios, sem RLS, apenas para fins didáticos. As regras de acesso ao banco (policies) ainda não foram definidas, e a leitura no projeto remoto é pública.
+
+## Integrantes
+
+- Gustavo Tavares de Sousa
+- Marcos Vitor Goularte
+- Natanael Magalhães
+- Pedro Colares
+
 ## Stack
 
 - **Node.js 24 LTS** e npm
@@ -58,9 +67,11 @@ npx supabase db reset
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). A raiz redireciona para `/lab/students`. O Supabase Studio local fica em [http://127.0.0.1:54323](http://127.0.0.1:54323).
+Abra [http://localhost:3000](http://localhost:3000). A raiz redireciona para `/students`. O Supabase Studio local fica em [http://127.0.0.1:54323](http://127.0.0.1:54323).
 
 O comando `db reset` recria o banco local, aplica as migrações e executa `supabase/seeds/demo.sql`, conforme `supabase/config.jsonc`. **Ele apaga os dados que já existirem no banco local.**
+
+> Com o banco local, `/students` aparece vazia mesmo depois do seed, porque o RLS está habilitado sem policies. Os dados podem ser conferidos no Supabase Studio. Para ver a lista na aplicação, use as variáveis do projeto remoto em `.env.local`.
 
 ### Comandos úteis
 
@@ -68,19 +79,20 @@ O comando `db reset` recria o banco local, aplica as migrações e executa `supa
 npm run lint       # verifica o código com ESLint
 npm run build      # gera o build de produção
 npm run start      # inicia o build de produção
+npm run format     # formata o projeto com Prettier
 npm run types      # regenera src/types/database.types.ts; requer Supabase local ativo
 ```
 
-> Execute `npm run types` somente com o Supabase local ativo. O script redireciona a saída para o arquivo de tipos; se a geração falhar, confira esse arquivo antes de continuar.
+> Execute `npm run types` somente com o Supabase local ativo. O script redireciona a saída para o arquivo de tipos; se a geração falhar, confira esse arquivo antes de continuar. Depois, execute `npm run format` para formatá-lo.
 
 ## Telas disponíveis
 
 | Rota                                            | Conteúdo                                               |
 | ----------------------------------------------- | ------------------------------------------------------ |
-| `/`                                             | Redireciona para `/lab/students`                       |
-| `/lab/students`                                 | Lista estudantes consultados no Supabase               |
-| `/students`                                     | Outra tela de listagem                                 |
-| `/students/[studentsId]`                        | Detalhes de um estudante                               |
+| `/`                                             | Redireciona para `/students`                           |
+| `/students`                                     | Lista estudantes do Supabase, com link para o detalhe  |
+| `/lab/students`                                 | Listagem do marco anterior, sem link para o detalhe    |
+| `/students/[studentId]`                         | Detalhes de um estudante                               |
 | `/login`                                        | Tela de entrada/protótipo                              |
 | `/aluno` e `/aluno/autoavaliacao`               | Telas de estudante; dados e formulários demonstrativos |
 | `/professor/estudantes` e `/professor/registro` | Telas de consulta e registro demonstrativas            |
@@ -91,7 +103,12 @@ As telas fora da consulta de estudantes ainda não gravam avaliações no banco.
 
 ## Banco de dados
 
-O schema é versionado em `supabase/migrations/20261207030742_initial_schema.sql`. O seed de demonstração está em `supabase/seeds/demo.sql` e contém usuários, turmas, estudantes, critérios e avaliações fictícios.
+O schema é versionado em `supabase/migrations/`, e as migrações são aplicadas nesta ordem:
+
+1. `20261207030742_initial_schema.sql`: tabelas, constraints, índices e RLS.
+2. `20261213233910_criado_em_tabelas_associativas.sql`: coluna `criado_em` em `professor_turma`, `criterio_atitude`, `nota_avaliacao` e `nota_autoavaliacao`.
+
+O seed de demonstração está em `supabase/seeds/demo.sql` e contém usuários, turmas, estudantes, critérios e avaliações fictícios.
 
 ### Decisões de modelagem
 
@@ -100,8 +117,9 @@ O schema é versionado em `supabase/migrations/20261207030742_initial_schema.sql
 - **`CHECK` nos domínios:** `situacao` aceita somente `ATIVO`, `INATIVO` ou `TRANSFERIDO`; `perfil` e `turno` têm conjuntos permitidos; notas ficam entre 0 e 5. Esses limites protegem o banco contra valores inválidos mesmo quando a aplicação muda.
 - **Relacionamentos:** estudante referencia turma e responsável; avaliações relacionam estudante, etapa, professor e turma. As tabelas de associação usam chaves primárias compostas para impedir associações duplicadas.
 - **Avaliação única por etapa:** `autoavaliacao` tem `UNIQUE (id_etapa, id_estudante)`, limitando a uma autoavaliação por estudante em cada etapa.
+- **Data de criação:** `criado_em` (o `created_at` do projeto) é `timestamptz`, obrigatório e preenchido pelo banco com `now()`. `estudante`, `professor`, `responsavel` e `coordenador` não repetem a coluna, porque cada registro compartilha o `id` de um `usuario`, que já guarda essa data.
 - **Índices:** aceleram consultas pelas chaves usadas para buscar estudantes por turma/responsável, avaliações por estudante/etapa e critérios relacionados.
-- **RLS:** a migração habilita Row Level Security nas tabelas, mas não define policies. A leitura remota usando a chave pública depende de policies configuradas no Supabase; o estado dessas policies deve ser conferido no projeto remoto. Não exponha uma chave `service_role` no navegador nem em variáveis `NEXT_PUBLIC_*`.
+- **RLS:** a migração inicial habilita Row Level Security nas 15 tabelas, mas não define policies. Sem elas, a chave pública não enxerga nenhuma linha em um banco criado só pelas migrações. O acesso de leitura do projeto remoto foi configurado diretamente no Supabase e não está versionado. Não exponha uma chave `service_role` no navegador nem em variáveis `NEXT_PUBLIC_*`.
 - **Somente leitura na aplicação:** a camada `src/lib/data/students.ts` implementa consultas de listagem e detalhe; não implementa operações de escrita.
 
 ### Supabase remoto
@@ -146,6 +164,8 @@ Obtenha os valores em **Supabase → Project Settings → API**. Após alterar v
 │   ├── calendar.svg                          # Ícone de calendário
 │   ├── chart-pie.svg                         # Ícone de gráfico
 │   ├── chevron-right.svg                     # Ícone de navegação
+│   ├── der.drawio                            # Fonte editável do DER (draw.io)
+│   ├── der.png                               # Diagrama entidade-relacionamento
 │   ├── file-clock.svg                        # Ícone de histórico
 │   ├── file.svg                              # Ícone de arquivo
 │   ├── globe.svg                             # Ícone de idioma
@@ -154,13 +174,16 @@ Obtenha os valores em **Supabase → Project Settings → API**. Após alterar v
 │   ├── logo.png                              # Logo usada no Header
 │   ├── next.svg                              # Marca Next.js
 │   ├── person.svg                            # Ícone de pessoa
+│   ├── uml.png                               # Diagrama de classes
 │   ├── user-round.svg                        # Ícone de usuário
 │   ├── users.svg                             # Ícone de grupo
 │   ├── vercel.svg                            # Marca Vercel
 │   └── window.svg                            # Ícone de janela
 ├── supabase/
 │   ├── config.jsonc                          # Configuração local, portas e seed
-│   ├── migrations/20261207030742_initial_schema.sql # Schema, constraints, índices e RLS
+│   ├── migrations/
+│   │   ├── 20261207030742_initial_schema.sql # Schema, constraints, índices e RLS
+│   │   └── 20261213233910_criado_em_tabelas_associativas.sql # Coluna criado_em nas associativas
 │   └── seeds/demo.sql                        # Dados fictícios para desenvolvimento
 ├── src/
 │   ├── app/
@@ -182,8 +205,8 @@ Obtenha os valores em **Supabase → Project Settings → API**. Após alterar v
 │   │   ├── students/page.tsx                 # Listagem de estudantes
 │   │   ├── students/loading.tsx              # Estado de carregamento
 │   │   ├── students/error.tsx                # Estado de erro
-│   │   ├── students/[studentsId]/layout.tsx  # Layout do detalhe
-│   │   └── students/[studentsId]/page.tsx    # Detalhes de estudante
+│   │   ├── students/[studentId]/layout.tsx   # Layout do detalhe
+│   │   └── students/[studentId]/page.tsx     # Detalhes de estudante
 │   ├── components/
 │   │   ├── graficosAdministracao/GraficoGeral.tsx   # Gráfico geral
 │   │   ├── graficosAdministracao/GraficoPeriodo.tsx # Gráfico por período
@@ -215,20 +238,78 @@ Obtenha os valores em **Supabase → Project Settings → API**. Após alterar v
 
 ## Diagramas e wireframes
 
-O repositório contém o [mapa de navegação](./wireframe%26mapadenavegacao/mapa-de-navegacao.png), os [wireframes desktop](./wireframe%26mapadenavegacao/wireframes-desktop.png) e o [wireframe celular](./wireframe%26mapadenavegacao/wireframecelular.png). Os diagramas UML e ER em PNG solicitados para este marco ainda precisam ser adicionados ao repositório, por exemplo, em `public/`.
+O repositório contém o [mapa de navegação](./wireframe%26mapadenavegacao/mapa-de-navegacao.png), os [wireframes desktop](./wireframe%26mapadenavegacao/wireframes-desktop.png) e o [wireframe celular](./wireframe%26mapadenavegacao/wireframecelular.png).
+
+### Diagrama de classes (UML)
+
+![Diagrama de classes do sistema de avaliação atitudinal](./public/uml.png)
+
+### Diagrama entidade-relacionamento (DER)
+
+![Diagrama entidade-relacionamento do banco de dados](./public/der.png)
+
+O arquivo editável está em [`public/der.drawio`](./public/der.drawio) e pode ser aberto no [draw.io](https://app.diagrams.net).
 
 ## Decisões de interface
 
 - **Tokens:** cores, tipografia, espaçamento e raio de borda são definidos em `src/app/globals.css` e expostos ao Tailwind por `@theme inline`.
 - **Composição de classes:** `src/lib/utils/cn.ts` combina classes e resolve conflitos do Tailwind.
 - **Componentes:** Button e TextField usam variantes tipadas via CVA.
-- **Tema:** o tema claro/escuro é aplicado por `data-theme`, persistido no navegador e inicializado antes da pintura para reduzir FOUC.
-- **Responsividade e acessibilidade:** as páginas usam breakpoints do Tailwind; controles devem manter rótulos, foco visível e contraste adequado.
+- **Acessibilidade:** controles devem manter rótulos e contraste adequado. O foco pelo teclado é mostrado com `focus-visible`, em um contorno de 2 px na cor `primario`.
+
+### Paleta
+
+As telas não usam cores fixas, apenas os tokens abaixo. Cada token vira uma classe do Tailwind, como `bg-fundo`, `text-texto` ou `border-borda`.
+
+| Token             | Claro     | Escuro    | Uso                                      |
+| ----------------- | --------- | --------- | ---------------------------------------- |
+| `fundo`           | `#f8fafc` | `#0f172a` | Fundo das páginas                        |
+| `superficie`      | `#ffffff` | `#1e293b` | Cartões, formulários e campos            |
+| `borda`           | `#cbd5e1` | `#475569` | Bordas e divisórias                      |
+| `texto`           | `#0f172a` | `#f1f5f9` | Texto principal                          |
+| `texto-suave`     | `#475569` | `#cbd5e1` | Texto secundário                         |
+| `primario`        | `#1d4ed8` | `#3b82f6` | Botões, barras, links e contorno de foco |
+| `primario-hover`  | `#1e40af` | `#60a5fa` | Estado hover dos botões                  |
+| `erro`            | `#b91c1c` | `#f87171` | Mensagens de erro                        |
+| `sobre-primario`  | `#ffffff` | `#0f172a` | Texto sobre `primario`                   |
+| `destaque`        | `#dbeafe` | `#1e3a5f` | Fundos de destaque e trilhas das barras  |
+| `cabecalho`       | `#00598a` | `#00598a` | Fundo do cabeçalho                       |
+| `sobre-cabecalho` | `#ffffff` | `#ffffff` | Texto do cabeçalho                       |
+| `painel`          | `#1e293b` | `#0f172a` | Painéis escuros de indicadores           |
+| `sobre-painel`    | `#f8fafc` | `#f8fafc` | Texto dos painéis                        |
+| `painel-aviso`    | `#fde047` | `#fde047` | Indicador de atenção nos painéis         |
+| `painel-erro`     | `#f87171` | `#f87171` | Indicador crítico nos painéis            |
+| `sucesso`         | `#166534` | `#86efac` | Texto de sucesso                         |
+| `sucesso-fundo`   | `#dcfce7` | `#14532d` | Fundo de sucesso                         |
+| `aviso`           | `#854d0e` | `#fde047` | Texto de aviso                           |
+| `aviso-fundo`     | `#fef9c3` | `#713f12` | Fundo de aviso                           |
+| `erro-fundo`      | `#fee2e2` | `#450a0a` | Fundo de erro                            |
+| `grafico-1`       | `#38bdf8` | `#7dd3fc` | Primeira série dos gráficos              |
+| `grafico-2`       | `#0284c7` | `#0ea5e9` | Segunda série dos gráficos               |
+| `grafico-3`       | `#1e293b` | `#f1f5f9` | Terceira série dos gráficos              |
+
+Outros tokens: `--spacing-secao` (2rem), `--radius-padrao` (0.5rem) e as fontes Geist e Geist Mono.
+
+### Tema
+
+O botão do cabeçalho alterna entre **Claro**, **Escuro** e **Sistema**, que é o padrão e segue a preferência do dispositivo. A escolha fica no `localStorage`, na chave `avaliacao-estudantes:theme`, e é aplicada pelo atributo `data-theme` no `<html>`. Um script no `<head>` define o tema antes da primeira pintura, para evitar o piscar de tela (FOUC).
+
+### Breakpoints
+
+O layout é mobile-first: a base atende telas pequenas, e os breakpoints padrão do Tailwind ajustam as maiores.
+
+| Breakpoint | Largura mínima | O que muda                                        |
+| ---------- | -------------- | ------------------------------------------------- |
+| base       | —              | Uma coluna, com cabeçalho e navegação empilhados  |
+| `sm`       | 640 px         | Lista de estudantes e formulários em duas colunas |
+| `md`       | 768 px         | Cabeçalho em uma linha, com a navegação à direita |
+| `lg`       | 1024 px        | Lista de estudantes em três colunas               |
+
+Os painéis e gráficos usam grades com `auto-fit`, que se ajustam ao espaço disponível. No painel administrativo, `max-[350px]` reduz o espaçamento das abas em telas muito estreitas.
 
 ## Limitações conhecidas
 
 - Os dados do seed são fictícios.
 - A aplicação ainda não possui autenticação funcional.
 - As telas e formulários de aluno, professor e administração são demonstrativos; a integração com o banco é somente de leitura para estudantes.
-- A migração habilita RLS, mas não inclui policies. Configure e valide policies no Supabase antes de permitir acesso remoto com a chave pública.
-- Os diagramas UML e ER em PNG ainda não estão no repositório.
+- A migração habilita RLS, mas não inclui policies. Por isso, a aplicação não lista estudantes em um banco criado só pelas migrações.

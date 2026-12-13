@@ -1,9 +1,15 @@
 import type { Estudante } from "@/types/domain";
 
 const coresSituacao = {
-  ATIVO: "bg-green-100 text-green-800",
-  INATIVO: "bg-red-100 text-red-800",
-  TRANSFERIDO: "bg-yellow-100 text-yellow-800",
+  ATIVO: "bg-sucesso-fundo text-sucesso",
+  INATIVO: "bg-erro-fundo text-erro",
+  TRANSFERIDO: "bg-aviso-fundo text-aviso",
+};
+
+const rotulosSituacao = {
+  ATIVO: "Ativo",
+  INATIVO: "Inativo",
+  TRANSFERIDO: "Transferido",
 };
 
 type EstudanteCardProps = {
@@ -15,22 +21,22 @@ export function EstudanteCard({ estudante }: EstudanteCardProps): React.JSX.Elem
   return (
     <article
       aria-label={`Estudante ${estudante.nome}`}
-      className="rounded border border-gray-200 bg-white p-4 shadow-sm"
+      className="rounded border border-borda bg-superficie p-4 shadow-sm"
     >
       <header>
-        <h2 className="text-lg font-semibold text-gray-900">{estudante.nome}</h2>
+        <h2 className="text-lg font-semibold text-texto">{estudante.nome}</h2>
       </header>
       <dl className="mt-2">
-        <dt className="text-xs font-medium text-gray-500">Matrícula</dt>
-        <dd className="text-sm text-gray-900">{estudante.matricula}</dd>
-        <dt className="mt-2 text-xs font-medium text-gray-500">Situação</dt>
+        <dt className="text-xs font-medium text-texto-suave">Matrícula</dt>
+        <dd className="text-sm text-texto">{estudante.matricula}</dd>
+        <dt className="mt-2 text-xs font-medium text-texto-suave">Situação</dt>
         <dd className="mt-0.5">
           <span
             className={`rounded px-2 py-0.5 text-xs ${
-              coresSituacao[estudante.situacao] || "bg-gray-100 text-gray-700"
+              coresSituacao[estudante.situacao] || "bg-destaque text-texto"
             }`}
           >
-            {situacao}
+            {rotulosSituacao[situacao]}
           </span>
         </dd>
       </dl>

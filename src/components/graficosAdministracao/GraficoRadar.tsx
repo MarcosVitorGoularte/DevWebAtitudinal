@@ -45,28 +45,37 @@ export function GraficoRadar({ dados }: designGrafico) {
       outerRadius="55%"
       className="self-center"
     >
-      <PolarGrid gridType="polygon" stroke="#cbd5e1" strokeDasharray="4 4" />
+      <PolarGrid gridType="polygon" stroke="var(--borda)" strokeDasharray="4 4" />
 
-      <PolarAngleAxis dataKey="atitude" tick={{ fill: "#024a70", fontSize: 13, fontWeight: 600 }} />
+      <PolarAngleAxis
+        dataKey="atitude"
+        tick={{ fill: "var(--texto)", fontSize: 13, fontWeight: 600 }}
+      />
 
       <PolarRadiusAxis
         angle={90}
         domain={[0, 5]}
         tickCount={5}
-        tick={{ fill: "#94a3b8", fontSize: 11 }}
+        tick={{ fill: "var(--texto-suave)", fontSize: 11 }}
         axisLine={false}
       />
 
-      <Radar dataKey="valor" stroke="#1447e6" strokeWidth={1.5} fill="#1447e6" fillOpacity={0.35} />
+      <Radar
+        dataKey="valor"
+        stroke="var(--primario)"
+        strokeWidth={1.5}
+        fill="var(--primario)"
+        fillOpacity={0.35}
+      />
 
       <Tooltip
         contentStyle={{
-          backgroundColor: "#0f172a",
+          backgroundColor: "var(--painel)",
           border: "none",
           borderRadius: 8,
         }}
-        labelStyle={{ color: "#f8fafc", fontWeight: 600 }}
-        itemStyle={{ color: "#a5b4fc" }}
+        labelStyle={{ color: "var(--sobre-painel)", fontWeight: 600 }}
+        itemStyle={{ color: "var(--sobre-painel)" }}
       />
     </RadarChart>
   );

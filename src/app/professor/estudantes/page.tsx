@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { TextField } from "@/components/ui/text-field";
 
 const estudantes = [
   { id: 1, nome: "Estudante 1", turma: "tulipa" },
@@ -23,18 +25,15 @@ export default function ListaAlunosPage() {
       estudante.nome.toLowerCase().includes(busca.toLowerCase()),
   );
   return (
-    <main className="min-h-screen bg-white p-4 text-black">
+    <main className="min-h-screen bg-fundo p-4 text-texto">
       <div className="mx-auto max-w-3xl">
         <h1 className="mb-4 text-2xl font-bold">Estudantes</h1>
 
         <div className="mb-4">
-          <label htmlFor="busca" className="block">
-            Buscar estudante
-          </label>
-          <input
+          <TextField
+            label="Buscar estudante"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-sky-950/30 bg-white px-3 py-2"
             id="busca"
             type="text"
             placeholder="Digite o nome..."
@@ -42,13 +41,13 @@ export default function ListaAlunosPage() {
         </div>
 
         <div className="mb-4">
-          <label htmlFor="turma" className="block">
+          <label htmlFor="turma" className="mb-1 block text-sm font-medium text-texto">
             Turma
           </label>
           <select
             value={turmaEscolhida}
             onChange={(e) => setTurmaEscolhida(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-sky-950/30 bg-white px-3 py-2"
+            className="h-10 w-full rounded-padrao border border-borda bg-superficie px-3 text-sm text-texto focus-visible:border-primario focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primario"
             id="turma"
           >
             <option value="">Todas as turmas</option>
@@ -60,14 +59,12 @@ export default function ListaAlunosPage() {
 
         <ul className="flex flex-col gap-3">
           {estudantesFiltrados.map((estudante) => (
-            <li key={estudante.id} className="rounded-xl border border-sky-950/20 bg-white p-4">
+            <li key={estudante.id} className="rounded-xl border border-borda bg-superficie p-4">
               <p className="text-lg font-semibold">{estudante.nome}</p>
-              <p className="text-sm text-sky-950/70">
+              <p className="text-sm text-texto-suave">
                 {nomesTurmas[estudante.turma as keyof typeof nomesTurmas]}
               </p>
-              <button className="mt-3 w-full rounded-lg bg-sky-950 px-4 py-2 text-sm font-semibold text-sky-200">
-                Ver registros
-              </button>
+              <Button className="mt-3 w-full">Ver registros</Button>
             </li>
           ))}
         </ul>

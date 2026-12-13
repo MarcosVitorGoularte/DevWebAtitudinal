@@ -9,6 +9,22 @@
   --color-primario: var(--primario);
   --color-primario-hover: var(--primario-hover);
   --color-erro: var(--erro);
+  --color-sobre-primario: var(--sobre-primario);
+  --color-destaque: var(--destaque);
+  --color-cabecalho: var(--cabecalho);
+  --color-sobre-cabecalho: var(--sobre-cabecalho);
+  --color-painel: var(--painel);
+  --color-sobre-painel: var(--sobre-painel);
+  --color-painel-aviso: var(--painel-aviso);
+  --color-painel-erro: var(--painel-erro);
+  --color-sucesso: var(--sucesso);
+  --color-sucesso-fundo: var(--sucesso-fundo);
+  --color-aviso: var(--aviso);
+  --color-aviso-fundo: var(--aviso-fundo);
+  --color-erro-fundo: var(--erro-fundo);
+  --color-grafico-1: var(--grafico-1);
+  --color-grafico-2: var(--grafico-2);
+  --color-grafico-3: var(--grafico-3);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -28,6 +44,22 @@
   --primario: #1d4ed8;
   --primario-hover: #1e40af;
   --erro: #b91c1c;
+  --sobre-primario: #ffffff;
+  --destaque: #dbeafe;
+  --cabecalho: #00598a;
+  --sobre-cabecalho: #ffffff;
+  --painel: #1e293b;
+  --sobre-painel: #f8fafc;
+  --painel-aviso: #fde047;
+  --painel-erro: #f87171;
+  --sucesso: #166534;
+  --sucesso-fundo: #dcfce7;
+  --aviso: #854d0e;
+  --aviso-fundo: #fef9c3;
+  --erro-fundo: #fee2e2;
+  --grafico-1: #38bdf8;
+  --grafico-2: #0284c7;
+  --grafico-3: #1e293b;
 }
 
 [data-theme="dark"] {
@@ -38,8 +70,31 @@
   --texto: #f1f5f9;
   --texto-suave: #cbd5e1;
   --primario: #3b82f6;
-  --primario-hover: #2563eb;
+  --primario-hover: #60a5fa;
   --erro: #f87171;
+  --sobre-primario: #0f172a;
+  --destaque: #1e3a5f;
+  --cabecalho: #00598a;
+  --sobre-cabecalho: #ffffff;
+  --painel: #0f172a;
+  --sobre-painel: #f8fafc;
+  --painel-aviso: #fde047;
+  --painel-erro: #f87171;
+  --sucesso: #86efac;
+  --sucesso-fundo: #14532d;
+  --aviso: #fde047;
+  --aviso-fundo: #713f12;
+  --erro-fundo: #450a0a;
+  --grafico-1: #7dd3fc;
+  --grafico-2: #0ea5e9;
+  --grafico-3: #f1f5f9;
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--primario);
+    outline-offset: 2px;
+  }
+}

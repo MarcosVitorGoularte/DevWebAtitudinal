@@ -5,7 +5,7 @@ export default function EstudantesLayout({ children }: { children: React.ReactNo
     <div className="min-h-screen bg-fundo">
       <header className="border-b border-borda bg-superficie">
         <div className="mx-auto flex max-w-4xl items-center justify-between p-4">
-          <Link href="/lab/students" className="text-lg font-bold text-texto">
+          <Link href="/students" className="text-lg font-bold text-texto">
             Avaliação de Estudantes
           </Link>
         </div>

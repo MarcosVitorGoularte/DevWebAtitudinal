@@ -17,7 +17,7 @@ export default async function StudentsPage() {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {students.map((estudante) => (
           <li key={estudante.id}>
-            <Link href={`/lab/students/${estudante.id}`}>
+            <Link href={`/students/${estudante.id}`}>
               <EstudanteCard estudante={estudante} />
             </Link>
           </li>

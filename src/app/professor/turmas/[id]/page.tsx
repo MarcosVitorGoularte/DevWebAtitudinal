@@ -23,36 +23,38 @@ async function TurmaConteudo({ params }: { params: Promise<{ id: string }> }) {
   if (!turma) notFound();
 
   return (
-    <main className="min-h-dvh bg-slate-100 pb-8">
-      <header className="flex items-center justify-between gap-2 bg-white px-5 py-2 shadow-md">
+    <main className="min-h-dvh bg-fundo pb-8 text-texto">
+      <header className="flex items-center justify-between gap-2 bg-superficie px-5 py-2 shadow-md">
         <div className="min-w-0">
           <Link
             href="/professor/turmas"
-            className="mb-3 inline-block rounded-lg bg-blue-100 px-3 py-1 text-sm"
+            className="mb-3 inline-block rounded-lg bg-destaque px-3 py-1 text-sm"
           >
             Voltar
           </Link>
-          <h1 className="truncate text-xl font-bold test-slate-900">{turma.nome}</h1>
+          <h1 className="truncate text-xl font-bold text-texto">{turma.nome}</h1>
         </div>
-        <Image
-          src="/user-round.svg"
-          alt="Foto do professor"
-          width={40}
-          height={40}
-          className="aspect-square shrink-0 rounded-full bg-blue-200 p-1"
-        />
+        <span className="shrink-0 rounded-full bg-destaque p-1">
+          <Image
+            src="/user-round.svg"
+            alt="Foto do professor"
+            width={32}
+            height={32}
+            className="aspect-square dark:invert"
+          />
+        </span>
       </header>
 
       <section className="space-y-4 p-5">
         <Link
           href={"/professor/registro"}
-          className="mx-auto block w-fit rounded-full bg-blue-600 px-8 py-3 fon-bold text-white shadow-lg"
+          className="mx-auto block w-fit rounded-full bg-primario px-8 py-3 font-bold text-sobre-primario shadow-lg"
         >
           {" "}
           + Registrar Atitude{" "}
         </Link>
         <div className="grid grid-cols-2 gap-4">
-          <Link href="/professor/estudantes" className="contents">
+          <Link href="/professor/estudantes" className="grid rounded-2xl">
             <StatCard icone="/user-round.svg" titulo="Alunos Matriculados">
               <p className="text-4xl font-bold">{turma.alunos}</p>
             </StatCard>
@@ -65,10 +67,11 @@ async function TurmaConteudo({ params }: { params: Promise<{ id: string }> }) {
             <div
               className="grid size-24 place-items-center rounded-full"
               style={{
-                background: "conic-gradient(#3b82f6 " + turma.engajamento + "%, #cbd5e1 0)",
+                background:
+                  "conic-gradient(var(--primario) " + turma.engajamento + "%, var(--borda) 0)",
               }}
             >
-              <div className="grid size-18 place-items-center rounded-full bg-white text-xl font-bold">
+              <div className="grid size-18 place-items-center rounded-full bg-superficie text-xl font-bold">
                 {turma.engajamento}%
               </div>
             </div>
@@ -78,7 +81,7 @@ async function TurmaConteudo({ params }: { params: Promise<{ id: string }> }) {
             <p className="text-3xl font-bold">{turma.ultimoRegistro}</p>
           </StatCard>
         </div>
-        <div className="rounded-2xl border border-blue-900 bg-white p-5 shadou-md">
+        <div className="rounded-2xl border border-borda bg-superficie p-5 shadow-md">
           <h2 className="mb-4 text-center tex-xl font-bold">Critérios de Avaliação Atitudinal</h2>
           <div className="space-y-4">
             {turma.criterios.map((c, i) => (

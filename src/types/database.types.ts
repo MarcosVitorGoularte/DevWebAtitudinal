@@ -225,15 +225,18 @@ export type Database = {
       };
       criterio_atitude: {
         Row: {
+          criado_em: string;
           id_atitude: string;
           id_criterio: string;
         };
         ComputedFields: never;
         Insert: {
+          criado_em?: string;
           id_atitude: string;
           id_criterio: string;
         };
         Update: {
+          criado_em?: string;
           id_atitude?: string;
           id_criterio?: string;
         };
@@ -334,17 +337,20 @@ export type Database = {
       };
       nota_autoavaliacao: {
         Row: {
+          criado_em: string;
           id_autoavaliacao: string;
           id_criterio: string;
           valor: number;
         };
         ComputedFields: never;
         Insert: {
+          criado_em?: string;
           id_autoavaliacao: string;
           id_criterio: string;
           valor: number;
         };
         Update: {
+          criado_em?: string;
           id_autoavaliacao?: string;
           id_criterio?: string;
           valor?: number;
@@ -368,17 +374,20 @@ export type Database = {
       };
       nota_avaliacao: {
         Row: {
+          criado_em: string;
           id_avaliacao: string;
           id_criterio: string;
           valor: number;
         };
         ComputedFields: never;
         Insert: {
+          criado_em?: string;
           id_avaliacao: string;
           id_criterio: string;
           valor: number;
         };
         Update: {
+          criado_em?: string;
           id_avaliacao?: string;
           id_criterio?: string;
           valor?: number;
@@ -429,15 +438,18 @@ export type Database = {
       };
       professor_turma: {
         Row: {
+          criado_em: string;
           id_professor: string;
           id_turma: string;
         };
         ComputedFields: never;
         Insert: {
+          criado_em?: string;
           id_professor: string;
           id_turma: string;
         };
         Update: {
+          criado_em?: string;
           id_professor?: string;
           id_turma?: string;
         };

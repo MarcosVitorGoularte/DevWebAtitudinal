@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 export default function StudentsError({
   error,
   reset,
@@ -8,17 +10,12 @@ export default function StudentsError({
   reset: () => void;
 }) {
   return (
-    <div role="alert" className="rounded-padrao border border-red-300 bg-red-50 p-4">
-      <h2 className="text-lg font-semibold text-red-800">Algo deu errado.</h2>
-      <p className="mt-1 text-sm text-red-700">{error.message}</p>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-3 rounded-padrao bg-red-600 px-4 py-2 text-white
-hover:bg-red-700"
-      >
+    <div role="alert" className="rounded-padrao border border-erro bg-erro-fundo p-4">
+      <h2 className="text-lg font-semibold text-erro">Algo deu errado.</h2>
+      <p className="mt-1 text-sm text-texto">{error.message}</p>
+      <Button type="button" variant="destructive" onClick={reset} className="mt-3">
         Tentar novamente
-      </button>
+      </Button>
     </div>
   );
 }

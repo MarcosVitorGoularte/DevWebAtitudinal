@@ -17,7 +17,7 @@ export function ThemeToggle() {
       onClick={cycle}
       aria-label={`Tema atual: ${labels[theme]}. Clique para alternar.`}
       aria-live="polite"
-      className="rounded p-2 hover:bg-gray-100 dark:hover:bg-gray-800"
+      className="rounded p-2 hover:bg-sobre-cabecalho/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sobre-cabecalho"
     >
       {theme === "light" ? "☀" : theme === "dark" ? "☽" : "⚙"}
     </button>
