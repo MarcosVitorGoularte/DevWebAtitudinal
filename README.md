@@ -248,8 +248,6 @@ O repositório contém o [mapa de navegação](./wireframe%26mapadenavegacao/map
 
 ![Diagrama entidade-relacionamento do banco de dados](./public/DER.drawio.png)
 
-O arquivo editável está em [`public/der.drawio`](./public/der.drawio) e pode ser aberto no [draw.io](https://app.diagrams.net).
-
 ## Decisões de interface
 
 - **Tokens:** cores, tipografia, espaçamento e raio de borda são definidos em `src/app/globals.css` e expostos ao Tailwind por `@theme inline`.
