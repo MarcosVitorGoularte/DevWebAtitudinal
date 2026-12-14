@@ -246,7 +246,7 @@ O repositório contém o [mapa de navegação](./wireframe%26mapadenavegacao/map
 
 ### Diagrama entidade-relacionamento (DER)
 
-![Diagrama entidade-relacionamento do banco de dados](./public/der.png)
+![Diagrama entidade-relacionamento do banco de dados](./public/der.drawio)
 
 O arquivo editável está em [`public/der.drawio`](./public/der.drawio) e pode ser aberto no [draw.io](https://app.diagrams.net).
 
