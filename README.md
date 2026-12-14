@@ -4,7 +4,7 @@ Sistema web para apoiar o acompanhamento atitudinal de estudantes, com telas par
 
 **Escopo atual:** consultas de estudantes em modo somente leitura; as demais telas e formulários são protótipos e ainda não persistem avaliações no banco.
 
-**Aplicação publicada:** [https://devwebatitudinal.vercel.app/](https://devwebatitudinal.vercel.app/)
+**Aplicação publicada:** [https://dev-web-atitudinal.vercel.app](https://devwebatitudinal.vercel.app/)
 
 **Repositório:** [MarcosVitorGoularte/DevWebAtitudinal](https://github.com/MarcosVitorGoularte/DevWebAtitudinal)
 
