@@ -149,8 +149,6 @@ Configure estas variáveis em **Project Settings → Environment Variables** par
 
 Obtenha os valores em **Supabase → Project Settings → API**. Após alterar variáveis, faça um novo deploy. Nunca coloque a chave `service_role` em variáveis `NEXT_PUBLIC_*` nem a envie ao Git.
 
-**URL pública:** [https://devwebatitudinal.vercel.app/](https://devwebatitudinal.vercel.app/)
-
 ## Estrutura relevante
 
 ```text
